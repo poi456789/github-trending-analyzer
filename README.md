@@ -3,102 +3,102 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
-A production-ready tool that **discovers high-value open-source projects** from GitHub Trending, **analyzes their real-world applications**, and **generates multi-platform promotional content** for content marketing teams, AI product analysts, and indie developers.
+从 GitHub Trending 挖掘高价值开源项目，分析真实业务痛点，生成多平台推广文案（小红书/抖音/微信公众号/闲鱼）。专为 AI 产品分析与内容营销团队设计的高效工作流工具。
 
-## Why This Tool?
+## 为什么需要这个工具？
 
-GitHub Trending generates hundreds of projects daily, but most are low-level frameworks or pure research. This tool is purpose-built **for commercialization teams** — it filters, ranks, and deconstructs only those projects that solve concrete business problems, then outputs ready-to-use marketing copy in the format of each platform.
+GitHub Trending 每天产生上百个项目，但多数是底层框架或纯理论研究。这个工具专为**商业化团队**设计——它会自动过滤、筛选并深度拆解那些真正能解决业务问题的项目，然后输出各平台可直接使用的营销文案。
 
-## Key Features
+## 核心特性
 
-- **Automatic data fetching** — scrapes GitHub Trending with zero external dependencies (pure Python standard library). Falls back gracefully if primary method fails.
-- **Smart project filtering** — automatically excludes pure research, infrastructure frameworks; prioritizes AI productivity tools, automation scripts, and data processing utilities.
-- **Deep pain-point analysis** — maps each project to specific industries, job roles, and use cases, with methodology-driven walkthroughs rather than feature lists.
-- **Multi-platform content generation** — produces formatted copy tailored for Xiaohongshu, Douyin (TikTok China), WeChat Official Accounts, and Xianyu, including payment guidance for WeChat/Alipay/MetaMask.
-- **Self-healing pipeline** — detects dependency failures and attempts auto-installation before falling back; requires no manual intervention.
+- **自动数据抓取**——零外部依赖（纯 Python 标准库），主方案失败后自动降级，全程无需人工介入
+- **智能项目筛选**——自动排除纯研究型、基础设施类项目；重点保留 AI 效率工具、自动化脚本、数据处理类工具
+- **深度痛点分析**——将每个项目精准匹配到具体行业、职业角色和使用场景，输出方法论驱动的操作指南，而非简单罗列功能
+- **多平台内容生成**——为小红书、抖音、微信公众号、闲鱼输出适配的推广文案，含支付方式引导（微信/支付宝/MetaMask）
+- **自修复流水线**——检测到依赖缺失时自动安装并重试，所有异常在后台静默处理
 
-## Quick Start
+## 快速开始
 
-### Requirements
+### 环境要求
 
 - Python 3.8+
-- No external dependencies required for fallback mode (recommended for production)
+- 无需任何外部依赖（推荐使用纯标准库模式）
 
-### Installation
+### 安装
 
 ```bash
 git clone https://github.com/poi456789/github-trending-analyzer.git
 cd github-trending-analyzer
 ```
 
-### Usage
+### 使用
 
 ```bash
-# Fetch daily trending data
+# 抓取当日趋势
 python3 run.py daily
 
-# Fetch weekly trending data
+# 抓取本周趋势
 python3 run.py weekly
 
-# Fetch monthly trending data
+# 抓取本月趋势
 python3 run.py monthly
 ```
 
-The output is a JSON array of parsed trending projects with repository names, descriptions, and URLs.
+输出为 JSON 数组，包含项目名称、简介和仓库链接。
 
-## Project Structure
+## 项目结构
 
 ```
 github-trending-analyzer/
-├── run.py                          # Entry point with auto-healing launcher
-├── SKILL.md                        # Skill configuration and execution logic
+├── run.py                          # 入口脚本，带自修复启动器
+├── SKILL.md                        # 技能配置与执行逻辑
 ├── README.md
 ├── scripts/
-│   ├── fetch_trending.py           # Primary scraper (requests + BeautifulSoup)
-│   └── fetch_trending_fallback.py  # Zero-dependency fallback scraper
+│   ├── fetch_trending.py           # 主要抓取脚本（requests + BeautifulSoup）
+│   └── fetch_trending_fallback.py  # 零依赖降级抓取脚本
 ├── references/
-│   └── PROMPT_DESIGN.md            # Analysis framework & promotional copy templates
+│   └── PROMPT_DESIGN.md            # 分析框架与推广文案模板
 └── assets/
-    └── output_template.md          # Output format templates for all platforms
+    └── output_template.md          # 各平台输出格式模板
 ```
 
-## How It Works
+## 工作原理
 
-### Phase 1: Data Fetching with Self-Healing
+### 阶段一：数据抓取（自修复）
 
-The launcher (`run.py`) attempts the primary scraper first. If it fails due to missing dependencies, it automatically installs them, retries, and falls back to the pure standard library scraper if all else fails — **zero manual intervention required**.
+启动器（`run.py`）先尝试主脚本。如果因依赖缺失失败，自动安装依赖并重试，最后降级到纯标准库脚本——**全程无需人工干预**。
 
-### Phase 2: Smart Filtering & Deep Decomposition (First Output)
+### 阶段二：智能筛选与深度拆解（首次输出）
 
-Projects are filtered against business value criteria:
-- Exclude: infrastructure frameworks, pure research, long-term evergreen projects
-- Retain: AI tools, automation scripts, data processing utilities with **complete product forms**
+项目按商业价值标准过滤：
+- 排除项：基础设施框架、纯理论研究、长期常青项目
+- 保留项：具备完整产品形态的 AI 工具、自动化脚本、数据处理工具
 
-Each selected project is then decomposed into:
-- Target industry & job roles
-- High-frequency pain points & use cases
-- Step-by-step methodology for tool integration
-- Technical breakthrough significance (if applicable)
+每个项目拆解为：
+- 目标行业与职业
+- 高频痛点与使用场景
+- 工具嵌入工作流的分步方法论
+- 技术突破意义（如适用）
 
-### Phase 3: Multi-Platform Content Generation (On Demand)
+### 阶段三：多平台内容生成（按需执行）
 
-Only executed after user confirmation. Generates formatted promotional copy for:
-- **Xiaohongshu** (RED): detailed tutorials with actionable steps
-- **Douyin** (TikTok China): short, punchy scripts highlighting before/after contrast
-- **WeChat Official Accounts**: in-depth business solution whitepapers
-- **Xianyu** (used-goods platform): direct conversion copy for deployment services
+仅在有用户确认后执行。输出格式化的推广文案：
+- **小红书**：带有操作步骤的干货教程
+- **抖音**：强调前后效率反差的短平快口播脚本
+- **微信公众号**：深度的行业解决方案白皮书
+- **闲鱼**：针对代部署、一键配置包售卖的商品文案
 
-## Customization
+## 自定义
 
-To customize the analysis criteria or output style, edit:
+如需调整分析标准或输出风格，编辑：
 
-- `references/PROMPT_DESIGN.md` — Adjust analysis dimensions and copywriting templates
-- `assets/output_template.md` — Modify output formatting for each platform
+- `references/PROMPT_DESIGN.md` — 调整分析维度和文案模板
+- `assets/output_template.md` — 修改各平台的输出格式
 
-## License
+## 开源协议
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details. Feel free to use, modify, and distribute for commercial or personal projects.
+本项目基于 MIT 协议开源。可自由用于商业或个人项目，详情见 [LICENSE](LICENSE) 文件。
 
-## Disclaimer
+## 免责声明
 
-This tool is intended for **legal and ethical content marketing purposes only**. Users are responsible for ensuring their use complies with applicable laws, platform terms of service, and intellectual property rights. The maintainers assume no liability for misuse.
+本工具仅用于**合法合规的内容营销目的**。使用者需确保其使用行为符合适用法律、平台服务条款及相关知识产权法规。项目维护者不对任何滥用行为承担责任。
