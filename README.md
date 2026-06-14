@@ -5,6 +5,8 @@
 
 从 GitHub Trending 挖掘高价值开源项目，分析真实业务痛点，生成多平台推广文案（小红书/抖音/微信公众号/闲鱼）。专为 AI 产品分析与内容营销团队设计的高效工作流工具。
 
+> **最后更新**：2026-06-14
+
 ## 为什么需要这个工具？
 
 GitHub Trending 每天产生上百个项目，但多数是底层框架或纯理论研究。这个工具专为**商业化团队**设计——它会自动过滤、筛选并深度拆解那些真正能解决业务问题的项目，然后输出各平台可直接使用的营销文案。
@@ -102,3 +104,61 @@ github-trending-analyzer/
 ## 免责声明
 
 本工具仅用于**合法合规的内容营销目的**。使用者需确保其使用行为符合适用法律、平台服务条款及相关知识产权法规。项目维护者不对任何滥用行为承担责任。
+
+---
+
+## 飞书投递说明（2026-06-14 新增）
+
+### 背景
+
+飞书纯文本消息中的 URL 不会被渲染为可点击链接。直接通过 announce 投递的报告（纯文本）无法点击跳转。
+
+### 正确投递方式
+
+使用 `feishu_im_user_message` 工具以 **interactive 消息卡片** 格式发送：
+
+```
+feishu_im_user_message(
+    action="send",
+    msg_type="interactive",
+    receive_id_type="open_id",
+    receive_id="ou_xxx",
+    content=card_json_string
+)
+```
+
+### 卡片 JSON 构造规则
+
+- **header.template**: `"blue"`
+- **header.title**: `{"tag": "plain_text", "content": "GitHub Trending 精选 | MM-DD"}`
+- **elements**:
+  1. `tag: markdown` — 完整报告内容
+  2. `tag: hr` — 分隔线
+  3. `tag: note` — 结尾说明
+
+### 链接可点击的关键
+
+markdown content 中的项目名必须使用 `[项目名](https://github.com/owner/repo)` 格式，飞书会将其渲染为可点击链接。
+
+**禁止**：
+- ❌ 使用 `message` 工具发送 text/markdown 格式
+- ❌ 使用 announce 投递纯文本报告
+- ❌ URL 直接写成纯文本（如 `https://github.com/xxx`）
+
+### cron 任务配置
+
+cron payload 中的 agentTurn message 必须明确要求 agent 使用 `feishu_im_user_message` 发送，而非依赖 announce 投递。
+
+### 每个项目的内容结构
+
+每个项目必须包含以下字段（不做表格、不用 emoji）：
+
+1. 项目名（owner/repo 格式）
+2. 完整 GitHub URL
+3. 项目介绍（一段话，说清用途和价值）
+4. 适用人群
+5. 解决场景（至少 3 个场景）
+6. 操作方式（核心用法一句话）
+7. 技术亮点（硬核卖点一句话）
+
+详见 `assets/output_template.md`。
